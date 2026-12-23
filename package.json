@@ -1,0 +1,53 @@
+{
+  "name": "tempik",
+  "productName": "Tempik",
+  "version": "2.3.0",
+  "description": "Tempik : suivi des heures hors ligne (heures supp, récup, congés) et relevés horodatés.",
+  "author": "Tempik",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "test": "node --test \"test/**/*.test.js\"",
+    "pack": "electron-builder --win dir",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "fr.pointeuse.app",
+    "productName": "Tempik",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Tempik",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Tempik-Setup.${ext}"
+    }
+  },
+  "homepage": "https://marine-rle.github.io/tempik/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marine-rle/tempik.git"
+  }
+}

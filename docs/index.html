@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tempik — garde une trace de tes heures</title>
+  <meta name="description" content="Tempik : appli gratuite et hors ligne pour pointer tes heures, suivre tes heures supp et ta récup, et t'envoyer un relevé PDF horodaté." />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <style>
+    :root { color-scheme: light dark; --bg: light-dark(#f6f6fb, #0f1016); --card: light-dark(#fff, #181a23); --text: light-dark(#1d2033, #eceef6); --muted: light-dark(#555a70, #a9afc4); --accent: #7c3aed; --accent-text: light-dark(#6d28d9, #c4b5fd); --border: light-dark(#e3e4ee, #2a2d3a); }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    main { max-width: 880px; margin: 0 auto; padding: 48px 20px 64px; }
+    .hero { text-align: center; }
+    .hero img { width: 96px; height: 96px; }
+    h1 { font-size: 44px; margin: 12px 0 4px; letter-spacing: -0.02em; }
+    .tagline { font-size: 20px; color: var(--muted); margin: 0 0 28px; }
+    .dl { display: inline-flex; align-items: center; gap: 10px; padding: 16px 30px; border-radius: 14px; background: var(--accent); color: #fff; font-size: 19px; font-weight: 700; text-decoration: none; }
+    .dl:hover { background: #6d28d9; }
+    .dl:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .meta { font-size: 14px; color: var(--muted); margin-top: 10px; }
+    h2 { font-size: 24px; margin: 48px 0 16px; }
+    .steps { display: grid; gap: 14px; counter-reset: s; padding: 0; list-style: none; }
+    .steps li { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px 16px 62px; position: relative; }
+    .steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 18px; top: 16px; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; }
+    .note { background: light-dark(#fff7e0, #2a2410); border: 1px solid light-dark(#f2d27a, #6b5518); border-radius: 14px; padding: 16px 18px; }
+    .note strong { color: light-dark(#7a5300, #ffd977); }
+    kbd { font-family: inherit; font-weight: 700; padding: 1px 7px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+    .card h3 { margin: 0 0 6px; font-size: 17px; }
+    .card p { margin: 0; color: var(--muted); }
+    footer { margin-top: 56px; text-align: center; color: var(--muted); font-size: 14px; }
+    a { color: var(--accent-text); }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <img src="icon.svg" alt="" />
+      <h1>Tempik</h1>
+      <p class="tagline">Garde une trace fiable de tes heures de travail.</p>
+      <a class="dl" href="https://github.com/marine-rle/tempik/releases/latest/download/Tempik-Setup.exe">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        Télécharger pour Windows
+      </a>
+      <p class="meta">Gratuit · Windows 10 et 11 · environ 120 Mo · <span id="version">dernière version</span></p>
+    </section>
+
+    <h2>Installer en 3 étapes</h2>
+    <ol class="steps">
+      <li><strong>Clique sur « Télécharger pour Windows »</strong>, puis ouvre le fichier <em>Tempik-Setup.exe</em> une fois téléchargé (en bas ou en haut de ton navigateur).</li>
+      <li>
+        <strong>Si Windows affiche « Windows a protégé votre ordinateur »</strong> : clique sur <em>Informations complémentaires</em>, puis sur <em>Exécuter quand même</em>.
+        <div class="note" style="margin-top:10px"><strong>Pourquoi ce message ?</strong> Windows l'affiche pour toutes les applis qui ne sont pas encore très téléchargées. Tempik ne contient rien de dangereux et fonctionne sans Internet : tes heures restent sur ton PC.</div>
+      </li>
+      <li><strong>C'est installé !</strong> Tempik s'ouvre tout seul. Tu le retrouves sur ton bureau et dans le menu Démarrer. Clique sur le gros bouton pour commencer ta journée.</li>
+    </ol>
+
+    <h2>Ce que fait Tempik</h2>
+    <div class="grid">
+      <div class="card"><h3>Pointer en un clic</h3><p>Un gros bouton, ou le raccourci <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>P</kbd> depuis n'importe quelle appli.</p></div>
+      <div class="card"><h3>Heures supp et récup</h3><p>Ton crédit d'heures est calculé tout seul, jour après jour.</p></div>
+      <div class="card"><h3>Relevé PDF horodaté</h3><p>Envoie-toi un relevé chaque semaine : une trace datée que personne ne peut effacer.</p></div>
+      <div class="card"><h3>Modifications tracées</h3><p>Les corrections restent visibles dans un historique : ton relevé reste crédible.</p></div>
+      <div class="card"><h3>Congés, RTT, école</h3><p>Congés payés comme sur ta fiche de paie, jours fériés, alternance.</p></div>
+      <div class="card"><h3>Accessible à tous</h3><p>Police OpenDyslexic, grand texte, contraste renforcé, couleurs pour daltoniens.</p></div>
+    </div>
+
+    <h2>Tes données t'appartiennent</h2>
+    <p>Tempik fonctionne <strong>hors ligne</strong>. Tes heures sont enregistrées uniquement sur ton ordinateur et ne sont jamais envoyées sur Internet. La seule connexion sert à vérifier une fois par jour s'il existe une nouvelle version (tu peux la couper dans les Paramètres).</p>
+
+    <footer>
+      <p>Une nouvelle version ? Tempik te prévient tout seul. Il suffit de la télécharger et de l'installer par-dessus : tes heures sont conservées.</p>
+      <p><a href="https://github.com/marine-rle/tempik/releases">Toutes les versions</a></p>
+    </footer>
+  </main>
+  <script>
+    fetch('https://api.github.com/repos/marine-rle/tempik/releases/latest')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (d && d.tag_name) document.getElementById('version').textContent = 'version ' + d.tag_name.replace(/^v/, ''); })
+      .catch(() => {});
+  </script>
+</body>
+</html>
